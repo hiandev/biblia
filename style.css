@@ -1,0 +1,128 @@
+:root {
+    --bg-color: #ffffff;
+    --text-color: #1a1a1a;
+    --header-bg: #f8f9fa;
+    --primary: #0066cc;
+    --card-bg: #f5f5f5;
+    --highlight: #fff9c4;
+    --border: #ddd;
+    --font-size: 18px;
+}
+
+[data-theme="dark"] {
+    --bg-color: #121212;
+    --text-color: #e0e0e0;
+    --header-bg: #1e1e1e;
+    --primary: #64b5f6;
+    --card-bg: #1e1e1e;
+    --highlight: #3f3f2f;
+    --border: #333;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    background: var(--bg-color);
+    color: var(--text-color);
+    font-family: 'Georgia', serif; /* Melhor para leitura */
+    font-size: var(--font-size);
+    padding-bottom: 70px; /* Espaço para nav bar */
+    transition: background 0.3s, color 0.3s;
+}
+
+/* Layout */
+.app-header {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--header-bg);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 15px;
+    display: flex; justify-content: space-between; align-items: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.header-controls { display: flex; gap: 10px; }
+.container { padding: 15px; max-width: 800px; margin: 0 auto; }
+
+/* Botões e Links */
+.icon-btn { background: none; border: none; font-size: 1.2rem; cursor: pointer; color: var(--text-color); }
+.hidden { display: none; }
+.btn-primary { 
+    background: var(--primary); color: #fff; padding: 10px 20px; 
+    border: none; border-radius: 5px; cursor: pointer; text-decoration: none; display: inline-block;
+}
+
+/* Home & Cards */
+.card {
+    background: var(--card-bg); padding: 15px; border-radius: 8px;
+    margin-bottom: 15px; border: 1px solid var(--border);
+    cursor: pointer;
+}
+.search-box { width: 100%; padding: 12px; border-radius: 25px; border: 1px solid var(--border); font-size: 1rem; margin-bottom: 20px; }
+
+/* Leitura */
+.verse-item { display: flex; margin-bottom: 15px; align-items: flex-start; }
+.verse-num { font-size: 0.7em; color: var(--primary); font-weight: bold; margin-right: 10px; margin-top: 5px; }
+.verse-text { flex: 1; line-height: 1.6; }
+.verse-actions { display: flex; gap: 10px; margin-left: 10px; opacity: 0.3; }
+.verse-item:hover .verse-actions { opacity: 1; }
+.highlighted { background-color: var(--highlight); padding: 5px; border-radius: 4px; }
+
+/* Navegação Inferior */
+.bottom-nav {
+    position: fixed; bottom: 0; width: 100%; background: var(--header-bg);
+    border-top: 1px solid var(--border); display: flex; justify-content: space-around;
+    padding: 10px; z-index: 100;
+}
+.nav-item { text-decoration: none; color: var(--text-color); font-size: 0.9rem; display: flex; flex-direction: column; align-items: center; }
+
+/* Adicione ou substitua no final do seu style.css */
+
+/* Loading */
+.loading { text-align: center; margin-top: 50px; font-size: 1.2rem; color: var(--primary); }
+.error { color: red; text-align: center; margin-top: 50px; padding: 20px; border: 1px solid red; border-radius: 8px; }
+
+/* Grid de Livros na Home */
+.books-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); /* Responsivo automático */
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.book-btn {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    padding: 15px 5px;
+    border-radius: 8px;
+    color: var(--text-color);
+    font-size: 0.9rem;
+    cursor: pointer;
+    text-align: center;
+    transition: transform 0.1s;
+}
+
+.book-btn:hover {
+    background: var(--primary);
+    color: white;
+    transform: scale(1.05);
+}
+
+/* Navegação entre Capítulos */
+.chapter-nav {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+}
+
+.btn-nav {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+.search-meta { font-size: 0.8rem; color: #666; margin-bottom: 10px; font-style: italic; }
